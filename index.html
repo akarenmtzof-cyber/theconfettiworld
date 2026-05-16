@@ -1,0 +1,311 @@
+Aquí tienes tu código ya ajustado para que se vea bien tanto en celulares como en PC, manteniendo exactamente la tipografía, estilos y animaciones que ya tenías. Solo lo copias y pegas:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Confeti World</title>
+
+<style>
+
+/* FONDO */
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('https://img.freepik.com/vector-gratis/fondo-confeti-colorido-realista_23-2148307998.jpg?w=1480');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:40px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+    background-size: 300% 300%;
+    animation: movimiento 6s ease infinite;
+    color:white;
+}
+
+.header h1{
+    font-size:55px;
+    font-family:cursive;
+}
+
+/* ANIMACIÓN */
+@keyframes movimiento {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* LOGO */
+.logo-container{
+    text-align:center;
+    margin-top:-30px;
+}
+
+.logo{
+    width:140px;
+    border-radius:50%;
+    border:4px solid white;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* MENÚ */
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    padding:15px;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+nav a:hover{
+    background:#ff1493;
+    color:white;
+}
+
+/* SECCIONES */
+.section{
+    display:none;
+    margin:20px;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+}
+
+.active{
+    display:block;
+}
+
+/* PRODUCTOS */
+.productos{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.producto{
+    background: rgba(255,255,255,0.8);
+    padding:20px;
+    border-radius:20px;
+    width:220px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.producto:hover{
+    transform:translateY(-10px) scale(1.05);
+    background:#ff1493;
+    color:white;
+}
+
+/* BOTÓN VOLVER */
+.btn-volver{
+    margin-bottom:15px;
+    padding:10px 20px;
+    border:none;
+    background:#ff1493;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.btn-volver:hover{
+    background:#ff4da6;
+    transform:scale(1.05);
+}
+
+/* SLIDER */
+.slider{
+    width:100%;
+    max-width:650px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:20px;
+    padding:20px;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+    background-size: 300% 300%;
+    animation: movimiento 6s ease infinite;
+}
+
+.slide-track{
+    display:flex;
+    width:calc(250px * 6);
+    animation: scroll 15s linear infinite;
+}
+
+.slide-track img{
+    width:250px;
+    height:250px;
+    object-fit:cover;
+    margin:10px;
+    border-radius:15px;
+    border:3px solid white;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+@keyframes scroll{
+    0%{transform: translateX(0);}
+    100%{transform: translateX(-50%);}
+}
+
+/* NOSOTROS */
+#nosotros h3{
+    color:#ff1493;
+    margin-top:20px;
+}
+
+#nosotros p{
+    font-size:17px;
+    line-height:1.6;
+}
+
+/* CONTACTO */
+.contacto p{
+    font-size:18px;
+}
+
+/* BOTONES FLOTANTES */
+.whatsapp{
+    position: fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    font-size:30px;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.instagram{
+    position: fixed;
+    bottom:20px;
+    left:20px;
+    background:#E1306C;
+    color:white;
+    font-size:30px;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+    .header h1{font-size:40px;}
+    nav a{font-size:14px; padding:8px 12px;}
+    .producto{width:160px; padding:15px;}
+    .slide-track img{width:180px; height:180px;}
+}
+
+@media (max-width:480px){
+    .header h1{font-size:30px;}
+    .header p{font-size:14px;}
+    .producto{width:140px; font-size:14px;}
+    .slide-track img{width:150px; height:150px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>The Confeti World 🎉</h1>
+    <p>Decoraciones personalizadas para eventos únicos 🎉</p>
+</div>
+
+<div class="logo-container">
+    <img src="logo.png" class="logo">
+</div>
+
+<nav>
+    <a onclick="mostrar('inicio')">Inicio</a>
+    <a onclick="mostrar('productos')">Productos</a>
+    <a onclick="mostrar('nosotros')">Nosotros</a>
+    <a onclick="mostrar('contacto')">Contacto</a>
+</nav>
+
+<!-- INICIO -->
+<div class="section active" id="inicio">
+    <h2>✨ Bienvenido ✨</h2>
+    <p>
+    Decoraciones personalizadas que hacen tu evento inolvidable 🎉 <br>
+    Diseños únicos, hechos a tu gusto 💖
+    </p>
+    <p style="margin-top:20px; font-weight:bold; color:#ff1493;">
+    ⚠️ Agenda limitada, aparta con anticipación
+    </p>
+</div>
+
+<!-- PRODUCTOS -->
+<div class="section" id="productos">
+    <h2>💖 Productos 💖</h2>
+    <div class="productos">
+        <div class="producto" onclick="abrirGaleria('pinatas')">
+            <h3>🎉 Piñatas</h3>
+            <p>Desde $350</p>
+        </div>
+        <div class="producto" onclick="abrirGaleria('decoracion')">
+            <h3>🎈 Decoración</h3>
+            <p>Desde $500</p>
+        </div>
+        <div class="producto" onclick="abrirGaleria('snacks')">
+            <h3>🍓 Snacks</h3>
+            <p>Desde $200</p>
+        </div>
+    </div>
+</div>
+
+<!-- PIÑATAS -->
+<div class="section" id="pinatas">
+    <h2>🎉 Piñatas</h2>
+    <button onclick="volver()" class="btn-volver">⬅ Volver</button>
+    <div class="slider">
+        <div class="slide-track">
+            <img src="pinata1.jpg">
+            <img src="pinata2.jpg">
+            <img src="pinata3.jpg">
+            <img src="pinata1.jpg">
+            <img src="pinata2.jpg">
+            <img src="pinata3.jpg">
+        </div>
+    </div>
+</div>
+
+<!-- DECORACIÓN -->
+<div class="section" id="decoracion">
+    <h2>🎈 Decoración</h2>
+    <button onclick="volver()" class="btn-volver">⬅ Volver</button>
+    <div class="slider">
+        <div class="slide-track">
+            <img src="decor1.jpg">
+            <img src="decor2.jpg">
+            <img src="decor3
